@@ -37,10 +37,13 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 // api/byok_routes.py) when the user reaches step 2, so it stays in sync with
 // what the backend can actually store — it used to be hardcoded and was
 // missing OpenRouter and others. This list remains as the offline fallback.
+// AI/ML API is preselected: one key covers chat models from several vendors.
+// This only sets the dropdown's initial value; nothing is saved until the
+// user submits a key, so existing setups are untouched.
 const API_KEY_PROVIDERS = [
+    { id: "aimlapi", label: "AI/ML API", placeholder: "API key" },
     { id: "openai", label: "OpenAI", placeholder: "sk-..." },
     { id: "openrouter", label: "OpenRouter", placeholder: "sk-or-..." },
-    { id: "aimlapi", label: "AI/ML API", placeholder: "API key" },
     { id: "anthropic", label: "Anthropic", placeholder: "sk-ant-..." },
     { id: "deepseek", label: "DeepSeek", placeholder: "sk-..." },
     { id: "glm", label: "GLM (z.ai)", placeholder: "..." },
@@ -74,7 +77,7 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
     const [ollamaConnecting, setOllamaConnecting] = useState(false);
 
     // P1.2 — Card B (API key) state.
-    const [apiKeyProvider, setApiKeyProvider] = useState<string>("openai");
+    const [apiKeyProvider, setApiKeyProvider] = useState<string>(API_KEY_PROVIDERS[0].id);
     const [apiKeyValue, setApiKeyValue] = useState<string>("");
     const [apiKeySaving, setApiKeySaving] = useState(false);
     const [providerOptions, setProviderOptions] = useState(API_KEY_PROVIDERS);

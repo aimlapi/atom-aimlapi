@@ -165,12 +165,33 @@ describe('OnboardingWizard', () => {
     fireEvent.click(screen.getByRole('button', { name: /Next/i }));
     fireEvent.click(screen.getByRole('button', { name: /Next/i }));
 
-    const keyInput = screen.getByPlaceholderText('sk-...');
+    const keyInput = screen.getByPlaceholderText('API key');
     fireEvent.change(keyInput, { target: { value: 'short' } });
     expect(screen.getByRole('button', { name: /Save key & continue/i })).toBeDisabled();
 
     fireEvent.change(keyInput, { target: { value: 'sk-1234567890' } });
     expect(screen.getByRole('button', { name: /Save key & continue/i })).toBeEnabled();
+  });
+
+  it('preselects AI/ML API with a link to get a key, and saves nothing on its own', async () => {
+    renderWizard();
+    fireEvent.click(screen.getByRole('button', { name: /Next/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Next/i }));
+
+    expect(screen.getByRole('combobox')).toHaveValue('aimlapi');
+    expect(screen.getByRole('link', { name: /Get one here/i })).toHaveAttribute(
+      'href',
+      'https://aimlapi.com/app/keys'
+    );
+    // Reaching the step must not store a key; only "Save key & continue" does.
+    await waitFor(() => {
+      const keyPosts = (global.fetch as jest.Mock).mock.calls.filter(
+        ([url, init]: [string, RequestInit?]) =>
+          /\/api\/ai\/providers\/[^/]+\/keys/.test(String(url)) && init?.method === 'POST'
+      );
+      expect(keyPosts).toEqual([]);
+    });
+    expect(mockOnUpdate).not.toHaveBeenCalled();
   });
 
   it('saves a valid API key for the selected provider and advances to Ready', async () => {
@@ -214,7 +235,7 @@ describe('OnboardingWizard', () => {
   it('toasts an error when saving the API key fails', async () => {
     mockFetch([
       {
-        match: '/api/ai/providers/openai/keys',
+        match: '/api/ai/providers/aimlapi/keys',
         res: () => ({ ok: false, status: 500, json: { detail: 'backend exploded' } }),
       },
     ]);
@@ -222,7 +243,7 @@ describe('OnboardingWizard', () => {
     fireEvent.click(screen.getByRole('button', { name: /Next/i }));
     fireEvent.click(screen.getByRole('button', { name: /Next/i }));
 
-    fireEvent.change(screen.getByPlaceholderText('sk-...'), {
+    fireEvent.change(screen.getByPlaceholderText('API key'), {
       target: { value: 'sk-1234567890' },
     });
     fireEvent.click(screen.getByRole('button', { name: /Save key & continue/i }));

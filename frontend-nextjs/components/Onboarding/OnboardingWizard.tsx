@@ -40,10 +40,18 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 const API_KEY_PROVIDERS = [
     { id: "openai", label: "OpenAI", placeholder: "sk-..." },
     { id: "openrouter", label: "OpenRouter", placeholder: "sk-or-..." },
+    { id: "aimlapi", label: "AI/ML API", placeholder: "API key" },
     { id: "anthropic", label: "Anthropic", placeholder: "sk-ant-..." },
     { id: "deepseek", label: "DeepSeek", placeholder: "sk-..." },
     { id: "glm", label: "GLM (z.ai)", placeholder: "..." },
 ];
+
+// Where to get a key, shown under the API-key card for the selected
+// provider. Keyed by provider id so it also applies to the live registry list.
+const PROVIDER_KEY_URLS: Record<string, string> = {
+    aimlapi: "https://aimlapi.com/app/keys",
+    openrouter: "https://openrouter.ai/keys",
+};
 
 export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
     isOpen,
@@ -467,6 +475,19 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({
                                         onChange={(e) => setApiKeyValue(e.target.value)}
                                     />
                                 </div>
+                                {PROVIDER_KEY_URLS[apiKeyProvider] && (
+                                    <p className="mt-2 text-xs text-muted-foreground">
+                                        Need a key?{" "}
+                                        <a
+                                            href={PROVIDER_KEY_URLS[apiKeyProvider]}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="underline"
+                                        >
+                                            Get one here
+                                        </a>
+                                    </p>
+                                )}
                                 <div className="mt-3 flex justify-end">
                                     <Button
                                         type="button"

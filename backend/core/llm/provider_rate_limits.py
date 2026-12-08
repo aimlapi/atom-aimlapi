@@ -78,6 +78,13 @@ def _build_provider_rate_limits() -> Dict[str, Dict[str, int]]:
             "tpm": _env_int("OPENROUTER_TPM", 1_000_000),
             "max_context": _env_int("OPENROUTER_MAX_CONTEXT", 200_000),
         },
+        # AI/ML API gateway — same conservative shared-key defaults as
+        # OpenRouter; overridable via env to match the account tier.
+        "aimlapi": {
+            "rpm": _env_int("AIMLAPI_RPM", 50),
+            "tpm": _env_int("AIMLAPI_TPM", 1_000_000),
+            "max_context": _env_int("AIMLAPI_MAX_CONTEXT", 200_000),
+        },
     }
     return limits
 

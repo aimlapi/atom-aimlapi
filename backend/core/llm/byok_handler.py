@@ -2032,6 +2032,15 @@ COST_EFFICIENT_MODELS = {
         QueryComplexity.COMPLEX: "deepseek/deepseek-v4-pro",
         QueryComplexity.ADVANCED: "deepseek/deepseek-v4-pro",
     },
+    "aimlapi": {  # AI/ML API — OpenAI-compatible gateway via one key
+        # Both ids are openai/chat-completions models in the live catalog
+        # (GET https://api.aimlapi.com/v1/models?include=all, Dec 2026) with
+        # tools + streaming; minimax-m3 also takes image input.
+        QueryComplexity.SIMPLE: "minimax/minimax-m3",
+        QueryComplexity.MODERATE: "minimax/minimax-m3",
+        QueryComplexity.COMPLEX: "deepseek/deepseek-v4-pro",
+        QueryComplexity.ADVANCED: "deepseek/deepseek-v4-pro",
+    },
     "opencode-go": {  # OpenCode Go — low-cost subscription via OpenCode Zen gateway
         # https://opencode.ai/zen — tested+verified open coding models served
         # by the OpenCode team; one subscription key, no per-provider signups.
@@ -4814,6 +4823,9 @@ class BYOKHandler:
             # OpenRouter — unified gateway to 300+ models (OpenAI, Anthropic,
             # Google, Meta, …). OpenAI-compatible; one key → all models.
             "openrouter": {"base_url": "https://openrouter.ai/api/v1"},
+            # AI/ML API — OpenAI-compatible gateway; key via BYOK or
+            # AIMLAPI_API_KEY (derived from the provider id below).
+            "aimlapi": {"base_url": "https://api.aimlapi.com/v1"},
             # Zhipu AI GLM family — OpenAI-compatible API
             "glm": {"base_url": "https://open.bigmodel.cn/api/paas/v4"},
             # Mistral — OpenAI-compatible API
@@ -7666,13 +7678,13 @@ class BYOKHandler:
         
         # 2. Static Fallback (if BPC logic fails or cache empty)
         if complexity == QueryComplexity.SIMPLE:
-            provider_priority = ["deepseek", "minimax", "qwen", "moonshot", "gemini", "opencode-go", "openai", "anthropic", "openrouter"]
+            provider_priority = ["deepseek", "minimax", "qwen", "moonshot", "gemini", "opencode-go", "openai", "anthropic", "openrouter", "aimlapi"]
         elif complexity == QueryComplexity.MODERATE:
-            provider_priority = ["deepseek", "minimax", "qwen", "gemini", "moonshot", "opencode-go", "openai", "anthropic", "openrouter"]
+            provider_priority = ["deepseek", "minimax", "qwen", "gemini", "moonshot", "opencode-go", "openai", "anthropic", "openrouter", "aimlapi"]
         elif complexity == QueryComplexity.COMPLEX:
-            provider_priority = ["gemini", "deepseek", "anthropic", "qwen", "minimax", "opencode-go", "openai", "moonshot", "openrouter"]
+            provider_priority = ["gemini", "deepseek", "anthropic", "qwen", "minimax", "opencode-go", "openai", "moonshot", "openrouter", "aimlapi"]
         else: # ADVANCED
-            provider_priority = ["openai", "deepseek", "opencode-go", "anthropic", "qwen", "gemini", "moonshot", "minimax", "openrouter"]
+            provider_priority = ["openai", "deepseek", "opencode-go", "anthropic", "qwen", "gemini", "moonshot", "minimax", "openrouter", "aimlapi"]
         # LOCAL-ONLY PROVIDER BOUNDARY (owner directive 2026-10-15): the
         # STATIC fallback rotation is a fallback route — it must not
         # re-admit cloud providers the movement above excluded (the same

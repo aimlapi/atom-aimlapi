@@ -607,6 +607,17 @@ class BYOKManager:
                 model="minimax/minimax-m3",
                 reasoning_level=4
             ),
+            AIProviderConfig(
+                id="aimlapi",
+                name="AI/ML API",
+                description="OpenAI-compatible gateway to chat models from OpenAI, Anthropic, Google, DeepSeek, MiniMax, and more. One API key.",
+                api_key_env_var="AIMLAPI_API_KEY",
+                base_url="https://api.aimlapi.com/v1",
+                supported_tasks=["general", "chat", "code", "reasoning", "analysis", "vision"],
+                cost_per_token=0.000003,  # Varies by model — rough floor
+                model="minimax/minimax-m3",
+                reasoning_level=4
+            ),
             # OpenCode Zen gateway — the BYOK handler has routed provider id
             # "opencode-go" (and alias "opencode") since the OpenCode Go
             # integration, but the catalog never listed them, so the API

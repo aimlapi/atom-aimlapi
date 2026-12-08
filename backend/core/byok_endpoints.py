@@ -731,6 +731,20 @@ class BYOKManager:
                 supports_tools=True,
             ),
             AIProviderConfig(
+                id="aimlapi",
+                name="AI/ML API",
+                description="OpenAI-compatible gateway to chat models from OpenAI, Anthropic, Google, DeepSeek, MiniMax, and more. One API key.",
+                api_key_env_var="AIMLAPI_API_KEY",
+                base_url="https://api.aimlapi.com/v1",
+                supported_tasks=["general", "chat", "code", "reasoning", "analysis", "vision"],
+                cost_per_token=0.000003,  # Varies by model — rough floor
+                model="minimax/minimax-m3",
+                reasoning_level=4,
+                supports_structured_output=True,
+                supports_vision=True,
+                supports_tools=True,
+            ),
+            AIProviderConfig(
                 id="xai",
                 name="xAI (Grok)",
                 description="xAI Grok models — OpenAI-compatible API.",
